@@ -1,0 +1,16 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	fmt.Println("Printing this before get request.")
+	resp, err := http.Get("https://google.com")
+	if err != nil {
+		fmt.Println("There is an error to get the url:", err)
+	}
+	fmt.Println("The status of the response: ", resp.Status)
+	defer resp.Body.Close()
+}
